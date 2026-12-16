@@ -69,6 +69,7 @@
         <button class="btn" id="btnClear" type="button" disabled>Limpiar</button>
       </div>
       <div class="progress" role="progressbar" aria-label="Progreso de carga" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bar" id="bar"></div></div>
+      <p class="notice">Los informes se procesarán con su sede; los casos dudosos quedarán pendientes de revisión.</p>
     </main>
     <section class="result" id="result" aria-live="polite" style="display:none"></section>
   </div>
@@ -94,8 +95,7 @@
   // Se activa SOLO cuando el upload ya terminó y la respuesta no llega a tiempo.
   const POST_UPLOAD_GRACE_MS = 85000; // ~85s: típico umbral antes del “corte” en proxies/CDN
 
-  const elStudyDate = document.getElementById("studyDate");
-  const elStudyTypes = document.getElementById("studyTypes");
+  const elNotes = document.getElementById("notes");
   const elLugarCodigo = document.getElementById("lugarCodigo");
 
   const elDrop = document.getElementById("drop");
@@ -212,7 +212,7 @@
     const metadataOk = !!elStudyDate.value && !!elStudyTypes.value;
 
     const bad = queue.some(x => !allowed(x.file));
-    btnUpload.disabled = !(hasFiles && lugarOk && metadataOk && !bad && !uploading);
+    btnUpload.disabled = !(hasFiles && lugarOk && !bad && !uploading);
   };
 
   const statusPill = (status) => {
@@ -353,8 +353,7 @@
     setProgress(0);
 
     const url = DEFAULT_ENDPOINT;
-    const fechaEstudio = elStudyDate.value;
-    const procedureTypes = elStudyTypes.value;
+    const notes = (elNotes.value || "").trim();
     const lugarCodigo = (elLugarCodigo.value || "").trim();
 
     const bad = queue.filter(it => !allowed(it.file));
